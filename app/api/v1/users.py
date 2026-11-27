@@ -10,16 +10,19 @@ from app.schemas.user import (
 from app.services import user as user_service
 from typing import Annotated
 from fastapi.security import OAuth2PasswordRequestForm
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, Request, status
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.models.user import User
 from app.core.security import get_current_user
+from app.core.limiter import limiter
 
 router = APIRouter()
 
 
 @router.post("/login", response_model=Token, status_code=status.HTTP_200_OK)
+@limiter.limit("5/minute")
 async def login(
+    request: Request,
     form_data: Annotated[OAuth2PasswordRequestForm, Depends()],
     db: Annotated[AsyncSession, Depends(get_db)],
 ):

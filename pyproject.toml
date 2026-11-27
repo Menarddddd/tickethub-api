@@ -9,5 +9,6 @@ dependencies = [
     "fastapi[standard]>=0.165.0",
     "pwdlib[argon2]>=0.4.2",
     "pyjwt>=2.15.1",
+    "slowapi>=0.1.10",
     "sqlalchemy[asyncio]>=2.1.9",
 ]
