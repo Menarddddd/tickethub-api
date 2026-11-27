@@ -1,5 +1,12 @@
 from app.core.database import get_db
-from app.schemas.user import UserCreate, UserResponse
+from app.schemas.user import (
+    ChangePassword,
+    Token,
+    UserCreate,
+    UserDelete,
+    UserResponse,
+    UserUpdate,
+)
 from app.services import user as user_service
 from typing import Annotated
 from fastapi.security import OAuth2PasswordRequestForm
@@ -11,7 +18,7 @@ from app.core.security import get_current_user
 router = APIRouter()
 
 
-@router.post("/login", status_code=status.HTTP_200_OK)
+@router.post("/login", response_model=Token, status_code=status.HTTP_200_OK)
 async def login(
     form_data: Annotated[OAuth2PasswordRequestForm, Depends()],
     db: Annotated[AsyncSession, Depends(get_db)],
@@ -37,5 +44,41 @@ async def signup(
 
 
 @router.get("/me", response_model=UserResponse, status_code=status.HTTP_200_OK)
-async def me(user: Annotated[User, Depends(get_current_user)]):
-    return user
+async def me(current_user: Annotated[User, Depends(get_current_user)]):
+    return current_user
+
+
+@router.post(
+    "/change-password",
+    status_code=status.HTTP_204_NO_CONTENT,
+)
+async def change_password(
+    form_data: ChangePassword,
+    db: Annotated[AsyncSession, Depends(get_db)],
+    current_user: Annotated[User, Depends(get_current_user)],
+):
+    await user_service.change_password_service(form_data, db, current_user)
+
+
+@router.post(
+    "/update-user",
+    status_code=status.HTTP_200_OK,
+)
+async def update_user(
+    form_data: UserUpdate,
+    db: Annotated[AsyncSession, Depends(get_db)],
+    current_user: Annotated[User, Depends(get_current_user)],
+):
+    return await user_service.update_user_service(form_data, db, current_user)
+
+
+@router.post(
+    "/delete-user",
+    status_code=status.HTTP_204_NO_CONTENT,
+)
+async def delete_user(
+    form_data: UserDelete,
+    db: Annotated[AsyncSession, Depends(get_db)],
+    current_user: Annotated[User, Depends(get_current_user)],
+):
+    await user_service.delete_user(form_data, db, current_user)

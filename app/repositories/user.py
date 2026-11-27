@@ -27,3 +27,12 @@ async def create_user(user: User, db: AsyncSession) -> User:
     await db.commit()
     await db.refresh(user)
     return user
+
+
+async def update_user(user: User, db: AsyncSession) -> User:
+    """
+    Takes updated user, applied the changes in DB and return the updated user
+    """
+    await db.commit()
+    await db.refresh(user)
+    return user
