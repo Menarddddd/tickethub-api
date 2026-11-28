@@ -1,4 +1,3 @@
-import logging
 from contextlib import asynccontextmanager
 from typing import cast
 
@@ -11,11 +10,9 @@ from app.api.v1 import api_router
 from app.core.database import Base, engine
 from app.core.exceptions import register_exception_handlers
 from app.core.limiter import limiter
+from app.core.logging import setup_logging
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
-)
+setup_logging()
 
 
 @asynccontextmanager
