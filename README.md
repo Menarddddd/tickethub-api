@@ -33,9 +33,3 @@ Tickets move through the following states:
 - **Auth & Security**: OAuth2 password flow, JWT, SlowAPI rate limiting
 - **Logging**: Console + rotating file logs (`logs/app.log`)
 
-## Getting Started
-
-1. **Clone the repository**
-   ```bash
-   git clone <your-repo-url>
-   cd tickethub-api
